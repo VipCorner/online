@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Panel — VIP CORNER</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="container admin-header-inner">
+      <a class="admin-brand" href="index.html">
+        <img src="assets/images/logo-full.svg" alt="VIP CORNER" width="120" height="42">
+      </a>
+      <span class="admin-title">Collection Manager</span>
+      <button type="button" class="btn btn--ghost btn--small" id="logout-btn" hidden>Log out</button>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+
+    <!-- Login screen -->
+    <section class="admin-login" id="login-view">
+      <form class="login-card" id="login-form">
+        <h1>Owner Login</h1>
+        <p class="login-hint">Only the shop owner can upload new collection items.</p>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter admin password" autocomplete="current-password" required>
+        <button type="submit" class="btn login-submit">Log In</button>
+        <p class="form-error" id="login-error" hidden></p>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard-view" hidden>
+
+      <div class="admin-grid">
+        <!-- Upload form -->
+        <form class="upload-card" id="upload-form">
+          <h2>Upload a New Dress</h2>
+
+          <div class="field">
+            <span class="field-label">Dress Photo</span>
+            <label class="dropzone" id="dropzone" for="image-input">
+              <img id="image-preview" alt="" hidden>
+              <span class="dropzone-text" id="dropzone-text">
+                <strong>Choose a photo</strong> or drop it here<br>
+                JPG, PNG, WebP — up to 8 MB
+              </span>
+            </label>
+            <input type="file" id="image-input" accept="image/*" hidden>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="name">Dress Name</label>
+            <input type="text" id="name" name="name" maxlength="100" placeholder="e.g. Ruby Rose Three Piece" required>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="price">Price (Tk)</label>
+              <input type="number" id="price" name="price" min="1" max="1000000" step="1" placeholder="e.g. 3450" required>
+            </div>
+            <div class="field">
+              <label class="field-label" for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="Three Piece">Three Piece</option>
+                <option value="Kurtis">Kurtis</option>
+                <option value="Sarees">Sarees</option>
+                <option value="Unstitched">Unstitched</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field field-check">
+            <label>
+              <input type="checkbox" id="isNew" name="isNew" checked>
+              <span>Also show in <strong>New Arrivals</strong></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn upload-submit" id="upload-btn">Upload to Website</button>
+          <p class="form-status" id="upload-status" hidden></p>
+          <p class="form-error" id="upload-error" hidden></p>
+        </form>
+
+        <!-- Uploaded list -->
+        <div class="list-card">
+          <h2>Your Uploads</h2>
+          <p class="list-hint">Items you upload appear on the website right away. You can remove them here anytime.</p>
+          <div class="upload-list" id="upload-list">
+            <p class="list-loading">Loading…</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="admin-note">Uploaded items show on the <a href="collections.html">Collections</a>, <a href="new-arrivals.html">New Arrivals</a> and <a href="index.html">Home</a> pages, and work with the demo shopping bag too.</p>
+    </section>
+  </main>
+
+  <footer class="admin-footer">
+    <div class="container">
+      <span>&copy; <span data-year></span> VIP CORNER · Kandirpar, Comilla</span>
+      <span class="mini-rule" aria-hidden="true"></span>
+      <a href="index.html">View Website</a>
+    </div>
+  </footer>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

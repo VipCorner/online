@@ -1,0 +1,337 @@
+/* ==========================================================================
+   VIP CORNER — admin.css
+   Owner panel styles (loads on top of style.css, reuses its variables).
+   ========================================================================== */
+
+.admin-body {
+  background: var(--clr-paper);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.admin-header {
+  background: var(--clr-white);
+  border-bottom: var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: 120;
+}
+
+.admin-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding-block: 0.7rem;
+}
+
+.admin-brand { display: inline-flex; }
+.admin-brand img { height: 42px; width: auto; }
+
+.admin-title {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--clr-ink-soft);
+}
+
+/* Main */
+.admin-main { flex: 1; padding-block: var(--space-l); }
+
+/* ---- Login ------------------------------------------------------------------ */
+
+.admin-login {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-xl);
+}
+
+.login-card {
+  background: var(--clr-white);
+  border: var(--rule);
+  border-radius: var(--radius);
+  padding: var(--space-l);
+  width: min(420px, 100%);
+}
+
+.login-card h1 {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  margin-bottom: 0.4rem;
+}
+
+.login-hint {
+  color: var(--clr-ink-soft);
+  font-size: 0.85rem;
+  margin-bottom: var(--space-m);
+}
+
+.login-card label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.login-card input[type="password"] {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: var(--rule);
+  border-radius: 4px;
+  font: inherit;
+  margin-bottom: var(--space-m);
+}
+
+.login-card input[type="password"]:focus {
+  outline: none;
+  border-color: var(--clr-orange);
+}
+
+.login-submit { width: 100%; }
+
+/* ---- Dashboard layout ---------------------------------------------------------- */
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-l);
+  align-items: start;
+}
+
+.upload-card,
+.list-card {
+  background: var(--clr-white);
+  border: var(--rule);
+  border-radius: var(--radius);
+  padding: var(--space-l);
+}
+
+.upload-card h2,
+.list-card h2 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  margin-bottom: var(--space-m);
+}
+
+/* Fields */
+.field { margin-bottom: var(--space-m); }
+
+.field-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clr-ink-soft);
+  margin-bottom: 0.4rem;
+}
+
+.upload-card input[type="text"],
+.upload-card input[type="number"],
+.upload-card select {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: var(--rule);
+  border-radius: 4px;
+  font: inherit;
+  background: var(--clr-white);
+}
+
+.upload-card input:focus,
+.upload-card select:focus {
+  outline: none;
+  border-color: var(--clr-orange);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-s);
+}
+
+.field-check label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.field-check input { width: 17px; height: 17px; accent-color: var(--clr-orange-deep); }
+
+/* Dropzone */
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 1.5px dashed rgba(43, 38, 35, 0.3);
+  border-radius: var(--radius);
+  background: var(--clr-paper);
+  padding: var(--space-m);
+  min-height: 230px;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.dropzone:hover,
+.dropzone.is-drag {
+  border-color: var(--clr-orange);
+  background: #fff7ec;
+}
+
+.dropzone-text {
+  font-size: 0.82rem;
+  color: var(--clr-ink-soft);
+  line-height: 1.6;
+}
+
+.dropzone-text strong { color: var(--clr-orange-deep); }
+
+#image-preview {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.upload-submit { width: 100%; }
+.upload-submit:disabled { opacity: 0.55; cursor: wait; }
+
+/* Status / error lines */
+.form-status,
+.form-error {
+  margin-top: var(--space-s);
+  font-size: 0.85rem;
+}
+
+.form-status { color: #1a7f37; }
+.form-error { color: #b3261e; }
+
+/* ---- Upload list ------------------------------------------------------------------ */
+
+.list-hint {
+  color: var(--clr-ink-soft);
+  font-size: 0.85rem;
+  margin-bottom: var(--space-m);
+}
+
+.upload-list { display: flex; flex-direction: column; gap: var(--space-s); }
+
+.upload-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  border: var(--rule);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.9rem 0.6rem 0.6rem;
+  background: var(--clr-white);
+}
+
+.upload-item img {
+  width: 64px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--clr-paper);
+}
+
+.upload-item .item-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.upload-item .item-meta {
+  font-size: 0.78rem;
+  color: var(--clr-ink-soft);
+  margin-top: 0.2rem;
+}
+
+.item-del {
+  border: 1px solid rgba(179, 38, 30, 0.4);
+  background: none;
+  color: #b3261e;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.item-del:hover { background: #b3261e; color: #fff; }
+
+.list-loading,
+.list-empty {
+  color: var(--clr-ink-soft);
+  font-size: 0.9rem;
+  padding: var(--space-m) 0;
+}
+
+.admin-note {
+  margin-top: var(--space-l);
+  color: var(--clr-ink-soft);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.admin-note a { color: var(--clr-orange-deep); }
+
+/* Footer */
+.admin-footer {
+  background: var(--clr-ink);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  padding: 1.1rem 0;
+}
+
+.admin-footer .container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+}
+
+.admin-footer .mini-rule { width: 34px; height: 1px; background: var(--clr-orange); }
+
+.admin-footer a { color: rgba(255, 255, 255, 0.75); }
+.admin-footer a:hover { color: var(--clr-orange); }
+
+/* ---- Responsive ----------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .admin-grid { grid-template-columns: 1fr; }
+  .admin-title { display: none; }
+}
+
+@media (max-width: 560px) {
+  .field-row { grid-template-columns: 1fr; }
+  .upload-item { grid-template-columns: 56px 1fr; }
+  .item-del { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* In-list "New" badge (the site badge is absolutely positioned for cards) */
+.upload-item .badge-new {
+  position: static;
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  vertical-align: middle;
+  margin-left: 0.35rem;
+}
+
+/* The hidden attribute must always win, even over display rules */
+.admin-body [hidden] { display: none !important; }
